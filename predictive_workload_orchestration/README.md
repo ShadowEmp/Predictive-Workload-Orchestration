@@ -54,6 +54,11 @@ predictive_workload_orchestration/
 
 ## Quickstart
 
+The pinned dependencies are tested with **64-bit Python 3.12**. In particular,
+NumPy 1.26.4 does not provide a wheel for Python 3.13, so installing it there
+may try to build NumPy from source and fail if a compatible compiler is not
+available.
+
 ```bash
 # 1. Install dependencies
 pip install -r requirements.txt
@@ -67,6 +72,16 @@ python -m milestone_01_dataset.pipeline
 
 # 4. Run tests
 python -m pytest tests/test_milestone_01.py -v
+```
+
+On Windows, create and activate a Python 3.12 virtual environment before
+installing the dependencies:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 ---
